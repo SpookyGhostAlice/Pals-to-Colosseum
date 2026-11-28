@@ -237,6 +237,50 @@
       background: var(--surface-hover);
       border-color: var(--accent);
     }
+    /* Top Action Buttons Bar */
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.5rem 1rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 7px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .action-btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .action-btn-secondary:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
+
+    .action-btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border: 1px solid var(--accent);
+    }
+
+    .action-btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
   </style>
 </head>
 <body>
@@ -244,6 +288,14 @@
     <header>
       <h1>Pal Models</h1>
       <p>Click a name to see a Pal's card and download the .zip file. Click their image card to see details like moves, stats, abilities and typing.</p>
+      <div class="header-actions">
+        <button id="toggle-all-btn" class="action-btn action-btn-secondary" type="button">
+          Expand all
+        </button>
+        <a class="action-btn action-btn-primary" href="models/Pals.zip" download>
+          Download all
+        </a>
+      </div>
     </header>
 
     <main class="model-grid">
@@ -418,6 +470,18 @@
         closeLightbox();
       }
     });
+    const toggleAllBtn = document.getElementById('toggle-all-btn');
+
+      toggleAllBtn.addEventListener('click', () => {
+        const cards = document.querySelectorAll('details.model-card');
+        const anyClosed = Array.from(cards).some((card) => !card.open);
+
+        cards.forEach((card) => {
+          card.open = anyClosed;
+        });
+
+        toggleAllBtn.textContent = anyClosed ? 'Collapse all' : 'Expand all';
+      });
   </script>
 </body>
 </html>
