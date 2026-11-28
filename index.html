@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Custom PKX Model Showcase & Downloads</title>
+  <title>Pal Models Converted for Pokémon Colosseum</title>
   <style>
     :root {
       --bg: #0f1117;
@@ -177,13 +177,73 @@
     .download-btn:hover {
       background-color: var(--accent-hover);
     }
+    /* Click-to-zoom cursor on preview images */
+    .card-preview {
+      cursor: zoom-in;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .card-preview:hover {
+      border-color: var(--accent);
+    }
+
+    /* Fullscreen Lightbox Overlay */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(8, 10, 15, 0.88);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.25rem;
+      right: 1.5rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lightbox-close:hover {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <h1>Pal Models</h1>
-      <p>Click a name to see a Pal's card and download the .zip file</p>
+      <p>Click a name to see a Pal's card and download the .zip file. Click their image card to see details like moves, stats, abilities and typing.</p>
     </header>
 
     <main class="model-grid">
@@ -217,5 +277,47 @@
 
     </main>
   </div>
+  <!-- Fullscreen Image Lightbox -->
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Close full image">&times;</button>
+    <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+  </div>
+  
+  <script>
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxClose = document.getElementById('lightbox-close');
+
+    // Open full image when any card preview is clicked
+    document.addEventListener('click', (e) => {
+      const preview = e.target.closest('.card-preview');
+      if (preview) {
+        lightboxImg.src = preview.src;
+        lightboxImg.alt = preview.alt;
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        return;
+      }
+
+      // Close when clicking the dark backdrop outside the image
+      if (e.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      lightboxImg.src = '';
+    }
+
+    // Close when clicking the X button or pressing Escape
+    lightboxClose.addEventListener('click', closeLightbox);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+        closeLightbox();
+      }
+    });
+  </script>
 </body>
 </html>
