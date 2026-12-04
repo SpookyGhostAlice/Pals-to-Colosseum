@@ -281,20 +281,58 @@
       background: var(--accent-hover);
       border-color: var(--accent-hover);
     }
+
+    /* Latest Commit Comment Box */
+    .update-note {
+      margin-top: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+
+    .update-note-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .update-note-text {
+      color: var(--text);
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .update-note-meta {
+      margin-top: 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
+  
   <div class="container">
     <header>
       <h1>Pal Models</h1>
-      <p>Click a name to see a Pal's card and download the .zip file. Click their image card to see details like moves, stats, abilities and typing.</p>
+      <p>Click a name to see a Pal's card for their information. Click their image card to see details like moves, stats, abilities and typing.<br>
+        TO USE : in the Colosseum launcher, click "Open Pokémon Pack Folder" in the pokédex, then paste in the "Pals" folder you download with the button below, and unzip it. You can delete individual pals by removing their subfolder.</p>
+        <div id="latest-commit-comment" class="update-note" aria-live="polite">
+          <div class="update-note-label">Latest Update Note</div>
+          <div id="commit-comment-body" class="update-note-text">Loading latest update note...</div>
+          <div id="commit-comment-meta" class="update-note-meta"></div>
+        </div>
       <div class="header-actions">
         <button id="toggle-all-btn" class="action-btn action-btn-secondary" type="button">
           Expand all
         </button>
         <a class="action-btn action-btn-primary" href="models/Pals.zip" download>
           Download all
-        </a>
+        </a>        
       </div>
     </header>
 
@@ -303,65 +341,6 @@
       <!-- ============================================================
            MODEL BLOCK START — Copy and paste this <details> block for each new model
            ============================================================ -->
-      <details class="model-card">
-        <summary class="model-header">
-          <div class="model-title-group">
-            <span class="model-name">Dupin</span>
-            <span class="version-badge">v0.9</span>
-          </div>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </summary>
-        <div class="model-body">
-          <img class="card-preview" src="cards/dupin.png" alt="Dupin Showcase Card" loading="lazy" />
-          <p class="model-notes">Fully functional, but limited to Gen 3 moves and abilities.</p>
-          <a class="download-btn" href="models/Dupin.zip" download>
-            Download .zip
-          </a>
-        </div>
-      </details>
-
-      <details class="model-card">
-        <summary class="model-header">
-          <div class="model-title-group">
-            <span class="model-name">Chillet</span>
-            <span class="version-badge">v0.7</span>
-          </div>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </summary>
-        <div class="model-body">
-          <img class="card-preview" src="cards/chillet.png" alt="Chillet Showcase Card" loading="lazy" />
-          <p class="model-notes">Texture around eyes isn't a 100% match due to fur texture. Appears very dark in some
-            locations, like Outskirt Stand. Currently Missing Cry. Limited to Gen 3 moves and abilities.</p>
-          <a class="download-btn" href="models/Chillet.zip" download>
-            Download .zip
-          </a>
-        </div>
-      </details>
-      <details class="model-card">
-        <summary class="model-header">
-          <div class="model-title-group">
-            <span class="model-name">Chillet Ignis</span>
-            <span class="version-badge">v0.7</span>
-          </div>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-            stroke-linejoin="round">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </summary>
-        <div class="model-body">
-          <img class="card-preview" src="cards/ChilletIgnis.png" alt="Chillet Ignis Showcase Card" loading="lazy" />
-          <p class="model-notes">Texture around eyes isn't a 100% match due to fur texture. Appears very dark in some
-            locations, like Outskirt Stand. Name character limit makes it appear as Chillet Ig. Currently Missing Cry. Limited to Gen 3 moves and abilities.</p>
-          <a class="download-btn" href="models/ChilletIgnis.zip" download>
-            Download .zip
-          </a>
-        </div>
-      </details>
       <details class="model-card">
         <summary class="model-header">
           <div class="model-title-group">
@@ -374,19 +353,17 @@
           </svg>
         </summary>
         <div class="model-body">
-          <img class="card-preview" src="cards/BellanoirLibero.png" loading="lazy" />
-          <p class="model-notes">Has an extra attack animation that's quite short, may remove. Name character limit makes it appear as Bellanoir. Limited
-            to Gen 3 moves and abilities.</p>
-          <a class="download-btn" href="models/BellanoirLibero.zip" download>
-            Download .zip
-          </a>
+          <img class="card-preview" src="cards/bellanoirlibero.png" loading="lazy" />
+          <p class="model-notes">Has an extra attack animation that's quite short, may remove. Name character limit makes it
+            appear as BellanoirL. Cry is a bit quiet.</p>
         </div>
       </details>
+          
       <details class="model-card">
         <summary class="model-header">
           <div class="model-title-group">
-            <span class="model-name">Sekhmet</span>
-            <span class="version-badge">v0.9</span>
+            <span class="model-name">Chillet</span>
+            <span class="version-badge">v1</span>
           </div>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
             stroke-linejoin="round">
@@ -394,17 +371,66 @@
           </svg>
         </summary>
         <div class="model-body">
-          <img class="card-preview" src="cards/sekhmet.png" loading="lazy" />
-          <p class="model-notes">Limited to Gen 3 moves and abilities.</p>
-          <a class="download-btn" href="models/Sekhmet.zip" download>
-            Download .zip
-          </a>
+          <img class="card-preview" src="cards/chillet.png" alt="Chillet Showcase Card" loading="lazy" />
+          <p class="model-notes">Fully Functional.</p>
         </div>
       </details>
+
       <details class="model-card">
         <summary class="model-header">
           <div class="model-title-group">
-            <span class="model-name">Wistella</span>
+            <span class="model-name">Chillet Ignis</span>
+            <span class="version-badge">v1</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/chilletignis.png" alt="Chillet Ignis Showcase Card" loading="lazy" />
+          <p class="model-notes">Fully Functional.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Dupin</span>
+            <span class="version-badge">v0.95</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/dupin.png"/>
+          <p class="model-notes">Fully functional, cry is a bit quiet.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Katress</span>
+            <span class="version-badge">v0.96</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/katress.png"/>
+          <p class="model-notes">Fully functional, cry is a bit quiet.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Majex</span>
             <span class="version-badge">v0.8</span>
           </div>
           <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
@@ -413,11 +439,144 @@
           </svg>
         </summary>
         <div class="model-body">
+          <img class="card-preview" src="cards/majex.png" />
+          <p class="model-notes">Flames effect isn't applied. Cry is missing.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Nyafia</span>
+            <span class="version-badge">v0.9</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/nyafia.png" />
+          <p class="model-notes">Cry is missing.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Ophydia</span>
+            <span class="version-badge">v0.9</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/ophydia.png" />
+          <p class="model-notes">Cry is missing.</p>
+        </div>
+      </details>
+      
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Sekhmet</span>
+            <span class="version-badge">v0.96</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/sekhmet.png" loading="lazy" />
+          <p class="model-notes">Cry is a bit quiet.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Snock</span>
+            <span class="version-badge">v0.8</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/snock.png" />
+          <p class="model-notes">Cry is missing, eye texture isn't perfect.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Snock Terra</span>
+            <span class="version-badge">v0.75</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/snockterra.png" />
+          <p class="model-notes">Cry is missing, eye texture isn't perfect. Isn't as shiny as in Palworld. Name appears as "Snock Tera" due to character limit.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Whalaska</span>
+            <span class="version-badge">v0.9</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/whalaska.png" />
+          <p class="model-notes">Cry is missing.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Whalaska Ignis</span>
+            <span class="version-badge">v0.9</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
+          <img class="card-preview" src="cards/whalaskaignis.png" />
+          <p class="model-notes">Cry is missing. Name appears as "WhalaskaIg" due to character limit.</p>
+        </div>
+      </details>
+
+      <details class="model-card">
+        <summary class="model-header">
+          <div class="model-title-group">
+            <span class="model-name">Wistella</span>
+            <span class="version-badge">v0.9</span>
+          </div>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="model-body">
           <img class="card-preview" src="cards/wistella.png" loading="lazy" />
-          <p class="model-notes">Currently Missing Cry. Limited to Gen 3 moves and abilities.</p>
-          <a class="download-btn" href="models/Wistella.zip" download>
-            Download .zip
-          </a>
+          <p class="model-notes">Currently Missing Cry.</p>
         </div>
       </details>
 
@@ -482,6 +641,82 @@
 
         toggleAllBtn.textContent = anyClosed ? 'Collapse all' : 'Expand all';
       });
+  </script>
+  <script>
+    (async function loadLatestCommitComment() {
+      const REPO = 'spookyghostalice/Pals-to-Colosseum';
+      const CACHE_KEY = 'latest_commit_comment_v1';
+      const bodyEl = document.getElementById('commit-comment-body');
+      const metaEl = document.getElementById('commit-comment-meta');
+      if (!bodyEl || !metaEl) return;
+
+      function renderData(data) {
+        bodyEl.textContent = data.comment;
+        metaEl.textContent = data.meta;
+      }
+
+      const cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        try {
+          renderData(JSON.parse(cached));
+          return;
+        } catch (_) {
+          sessionStorage.removeItem(CACHE_KEY);
+        }
+      }
+
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/commits?per_page=10`, {
+          headers: { 'Accept': 'application/vnd.github+json' }
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+
+        const commits = await res.json();
+        if (!Array.isArray(commits) || commits.length === 0) {
+          throw new Error('No commits found');
+        }
+
+        let chosen = null;
+        let descriptionText = '';
+
+        for (const item of commits) {
+          const rawMsg = (item.commit && item.commit.message) || '';
+          const parts = rawMsg.split(/\r?\n/);
+          const desc = parts.slice(1).join('\n').trim();
+          if (desc) {
+            chosen = item;
+            descriptionText = desc;
+            break;
+          }
+        }
+
+        if (!chosen) {
+          chosen = commits[0];
+          const firstLine = ((chosen.commit && chosen.commit.message) || '').split(/\r?\n/)[0].trim();
+          descriptionText = firstLine || 'No update notes written yet.';
+        }
+
+        const dateStr = chosen.commit && chosen.commit.author && chosen.commit.author.date
+          ? new Date(chosen.commit.author.date).toLocaleDateString(undefined, {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          })
+          : '';
+        const shortSha = chosen.sha ? chosen.sha.slice(0, 7) : '';
+        const metaParts = [dateStr, shortSha ? `commit ${shortSha}` : ''].filter(Boolean);
+
+        const payload = {
+          comment: descriptionText,
+          meta: metaParts.join(' · ')
+        };
+        sessionStorage.setItem(CACHE_KEY, JSON.stringify(payload));
+        renderData(payload);
+      } catch (err) {
+        bodyEl.textContent = 'Could not load latest update note right now.';
+        metaEl.textContent = '';
+      }
+    })();
   </script>
 </body>
 </html>
